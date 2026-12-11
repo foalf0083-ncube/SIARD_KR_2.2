@@ -5,7 +5,7 @@ SIARD Suite는 Swiss Federal Archives를 위해 Enter AG 및 Puzzle ITC GmbH가 
 원본 파일에 기재된 저작권·작성자·라이선스 고지를 유지합니다.
 
 SIARD KR 수정 기여자: **foalf0083-ncube (2026)**.
-수정 내용은 [CHANGELOG.md](CHANGELOG.md)에 간략히 기록하며, 수정 소스에 기여자를 표시합니다.
+수정 소스에 기여자를 표시하며, 변경 사항은 저장소 커밋에 기록합니다.
 CDDL 적용 소스 및 수정본은 [LICENSE.txt](LICENSE.txt)의 CDDL 1.0으로 제공합니다.
 공개 소스: https://github.com/foalf0083-ncube/SIARD_KR_2.2
 

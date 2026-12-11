@@ -14,6 +14,17 @@ public class TiberoDataTypeConverter extends AbstractDataTypeConverter {
         super(databaseProductName, metaColumn);
     }
 
+    @Override
+    public String getColumnType() throws IOException {
+        String type = super.getColumnType();
+        // Tibero interprets bare NUMERIC/DECIMAL as NUMBER(38,0). SIARD values
+        // may contain fractions when precision is omitted; NUMBER retains them.
+        if ("NUMERIC".equalsIgnoreCase(type) || "DECIMAL".equalsIgnoreCase(type)) {
+            return "NUMBER";
+        }
+        return type;
+    }
+
     /**
      * 길이가 주어져야 하는 타입
      */

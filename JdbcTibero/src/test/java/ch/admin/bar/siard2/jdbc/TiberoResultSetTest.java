@@ -60,6 +60,17 @@ class TiberoResultSetTest {
     }
 
     @Test
+    void nclobAsciiStreamIsBuiltFromMaterializedText() throws Exception {
+        FakeJdbc.Rows rows = new FakeJdbc.Rows("C").row(FakeJdbc.clob("abc가", true));
+        TiberoResultSet rs = wrap(rows);
+        rs.next();
+        NClob nclob = rs.getNClob(1);
+        InputStream in = nclob.getAsciiStream();   // 가짜 NCLOB 은 이 호출을 지원하지 않는다
+        nclob.free();
+        assertArrayEquals("abc?".getBytes(StandardCharsets.US_ASCII), in.readAllBytes());
+    }
+
+    @Test
     void blobStreamSurvivesFree() throws Exception {
         byte[] data = "binary".getBytes(StandardCharsets.UTF_8);
         FakeJdbc.Rows rows = new FakeJdbc.Rows("B").row(FakeJdbc.blob(data));
